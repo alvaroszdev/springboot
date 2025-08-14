@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Usuarios</title>
+</head>
+<body>
+<h2>Lista de Usuarios</h2>
+
+<a th:href="@{/usuario/nuevo}">Nuevo Usuario</a>
+<br/><br/>
+
+<table border="1">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Email</th>
+    <th>Acciones</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="u : ${usuario}">
+    <td th:text="${u.id}"></td>
+    <td th:text="${u.nombre}"></td>
+    <td th:text="${u.email}"></td>
+    <td>
+      <a th:href="@{/usuario/editar/{id}(id=${u.id})}">Editar</a>
+      |
+      <a th:href="@{/usuario/eliminar/{id}(id=${u.id})}"
+         onclick="return confirm('¿Seguro que quieres eliminar este usuario?');">
+        Eliminar
+      </a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

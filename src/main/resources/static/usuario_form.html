@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de Usuario</title>
+</head>
+<body>
+<h2 th:text="${usuario.id} != null ? 'Editar Usuario' : 'Nuevo Usuario'"></h2>
+
+<form th:action="@{/usuario/guardar}" th:object="${usuario}" method="post">
+  <input type="hidden" th:field="*{id}"/>
+
+  <label>Nombre:</label>
+  <input type="text" th:field="*{nombre}" placeholder="Nombre" required/>
+  <br/>
+
+  <label>Email:</label>
+  <input type="email" th:field="*{email}" placeholder="Email" required/>
+  <br/>
+
+  <label>Contraseña:</label>
+  <input type="password" th:field="*{password}" placeholder="Contraseña" required/>
+  <br/>
+
+  <button type="submit">Guardar</button>
+</form>
+
+<a th:href="@{/usuario}">Volver a la lista</a>
+</body>
+</html>
